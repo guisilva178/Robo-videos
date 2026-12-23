@@ -1,32 +1,24 @@
-name: Gerar Video Automático
-
-on:
+​name: Gerar Vídeo Automático
+​on:
   schedule:
-    - cron: "0 */6 * * *" # Executa a cada 6 horas
-  workflow_dispatch: # Permite rodar manualmente
-
-jobs:
+    - cron: '*/10 * * * *'
+​jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout do repositorio
+      - name: Checkout do repositório
         uses: actions/checkout@v3
-
-
-
-      - name: Configurar Python
+​- name: Configurar Python
         uses: actions/setup-python@v4
-        with:
-          python-version: '3.9'
-
-      - name: Instalar dependencias
-        run: |
-          pip install edge-tts requests asyncio
-
-      - name: Executar o robo
+        com:
+          versão python: '3.9'
+​- name: Instalar dependências
+        executar: |
+          pip install edge-tts requests
+​- name: Executar o robô
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: |
+          ID_DO_CHAT_DO_TELEGRAM: ${{ secrets.TELEGRAM_CHAT_ID }}
+        executar: |
           python gerar_video.py
