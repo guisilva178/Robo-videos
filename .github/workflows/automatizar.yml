@@ -1,24 +1,31 @@
-​name: Gerar Vídeo Automático
-​on:
+name: Gerar Vídeo Automático
+
+on:
   schedule:
     - cron: '*/10 * * * *'
-​jobs:
+
+jobs:
   build:
-    runs-on: ubuntu-latest
+    run-on: ubuntu-latest
     steps:
       - name: Checkout do repositório
         uses: actions/checkout@v3
-​- name: Configurar Python
+      - name: Configurar Python
         uses: actions/setup-python@v4
-        com:
-          versão python: '3.9'
-​- name: Instalar dependências
-        executar: |
+        with:
+          python-version: '3.9'
+
+      - name: Instalar dependências
+        run: |
           pip install edge-tts requests
-​- name: Executar o robô
+
+      - name: Executar o robô
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           ID_DO_CHAT_DO_TELEGRAM: ${{ secrets.TELEGRAM_CHAT_ID }}
-        executar: |
-          python gerar_video.py
+        run: |
+          python gerar_video.py```
+
+
+
