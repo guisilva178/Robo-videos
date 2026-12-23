@@ -6,7 +6,7 @@ on:
 
 jobs:
   build:
-    run-on: ubuntu-latest
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout do repositório
         uses: actions/checkout@v3
@@ -14,18 +14,13 @@ jobs:
         uses: actions/setup-python@v4
         with:
           python-version: '3.9'
-
       - name: Instalar dependências
         run: |
           pip install edge-tts requests
-
       - name: Executar o robô
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           ID_DO_CHAT_DO_TELEGRAM: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          python gerar_video.py```
-
-
-
+          python gerar_video.py
